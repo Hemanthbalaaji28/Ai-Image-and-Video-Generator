@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Studio — Image — ArtFlow Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0D12',
+        'on-surface': '#F0F0F8',
+        'on-surface-variant': '#AAABB2',
+        'surface-container-low': '#10131A',
+        'surface-container': '#141720',
+        'surface-container-high': '#1C202B',
+        'surface-container-highest': '#252A38',
+        'primary': '#9275F5',
+        'on-primary': '#0B0D12',
+        'primary-container': '#2B1F5C',
+        'on-primary-container': '#E7DEFF',
+        'secondary': '#55C7D9',
+        'on-secondary': '#001F24',
+        'secondary-container': '#0F3138',
+        'on-secondary-container': '#9AF0FF',
+        'outline': '#3B3F4C',
+        'outline-variant': '#222633',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'error-container': '#4C1414',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+        </div>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ArtFlow</span>
+      </div>
+      <button type="button" id="mobile-nav-open" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface border border-outline-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Navigation Sidebar (72px collapsed, 220px expanded on desktop) -->
+    <aside id="app-sidebar" style="width: 72px;" class="hidden lg:flex flex-col justify-between sticky top-0 min-h-[1024px] shrink-0 bg-surface-container-low border-r border-outline-variant py-gutter-md px-gutter-sm z-20 transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+            </div>
+            <span class="sidebar-label hidden font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">ArtFlow</span>
+          </a>
+          <button type="button" id="sidebar-toggle" aria-label="Expand sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../create-image/CreateImage.html" aria-current="page" title="Create" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Create</span>
+          </a>
+          <a href="#explore" title="Explore" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Explore</span>
+          </a>
+          <a href="#my-creations" title="My Creations" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">photo_library</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">My Creations</span>
+          </a>
+          <a href="#favorites" title="Favorites" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">favorite</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Favorites</span>
+          </a>
+          <a href="#usage" title="Usage" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">bar_chart</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Usage</span>
+          </a>
+          <a href="#settings" title="Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+        <a href="#profile" title="Elena Rostova" class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs rounded-md hover:bg-surface-container transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjdxMO7dcM1cEqjNYIvpdi6lr8yRRcRTsljkKoxX0WQsHzbJJzQ312NycxNU6FPu0E4nBfVKxKzFBueAjRzequ-KjewidT8eY9SVXFm9jJZfL4WBIntCtVHNC27UrD7XIsE_N3n2-_C-hXW6hwtvtT39pQ8SNbnGhsv1XqBlDVdiHbFFAo1Rlfeqy586QyZCKLilKnDmTMXt6z7baTbAn2oo3uG32IHC8-Hi1pypWGT9z9jbcHMgbF" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline-variant">
+          <div class="sidebar-label hidden flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Rostova</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Pro Studio</span>
+          </div>
+        </a>
+        <a href="#account-settings" title="Account settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">manage_accounts</span>
+          <span class="sidebar-label hidden font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Account settings</span>
+        </a>
+        <button type="button" title="Sign out" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label hidden font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Create Studio Main Workspace -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-lg">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- 4.1 Mode Selector & Header -->
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Create Studio</h1>
+            <!-- COMPONENT: tabs-with-icon -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+              <div role="tablist" aria-label="Creation mode" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+                <a role="tab" href="../create-image/CreateImage.html" aria-selected="true" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-primary text-on-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">image</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Image</span>
+                </a>
+                <a role="tab" href="../create-video/CreateVideo.html" aria-selected="false" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Video</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              Groq + Flux Connected
+            </span>
+          </div>
+        </header>
+
+        <!-- Studio Grid: Prompt Editors + Settings Drawer -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left/Center Column (8 cols): Prompt Editors + Results Gallery -->
+          <div class="xl:col-span-8 flex flex-col gap-gutter-lg">
+
+            <!-- 4.2 Original Prompt Editor & 4.3 AI-Refined Prompt Editor -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+
+              <!-- Original Prompt Editor -->
+              <section aria-labelledby="original-prompt-heading" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 id="original-prompt-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Original prompt</h2>
+                    <button type="button" id="clear-prompt-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                      <span data-design-text-token="label-md">Clear</span>
+                    </button>
+                  </div>
+
+                  <textarea id="original-prompt-input" rows="5" aria-label="Original natural language prompt" placeholder="Describe what you want to see in plain language..." class="w-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none transition-colors duration-state-change">A futuristic city with flying cars.</textarea>
+
+                  <!-- Example Suggestions -->
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface-variant mr-gutter-xs" data-design-text-token="label-md">Try:</span>
+                    <button type="button" class="prompt-suggestion px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Brutalist alpine observatory</button>
+                    <button type="button" class="prompt-suggestion px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Frosted glass botanical</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <span id="prompt-char-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">35 / 1000</span>
+                  <!-- COMPONENT: button-with-icon -->
+                  <button id="enhance-ai-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-md bg-secondary-container text-on-secondary-container border border-secondary/30 hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Enhance with AI</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- AI-Refined Prompt Editor -->
+              <section aria-labelledby="refined-prompt-heading" class="h-full bg-surface-container border border-secondary/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">auto_awesome</span>
+                      <h2 id="refined-prompt-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI-refined prompt</h2>
+                    </div>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Groq Llama 3.3</span>
+                  </div>
+
+                  <textarea id="refined-prompt-input" rows="5" aria-label="AI-refined editable prompt" class="w-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary resize-none transition-colors duration-state-change">Wide-angle architectural concept art of a dense futuristic metropolis at twilight. Sleek aerodynamic flying cars glide along layered skyways between brutalist glass skyscrapers, while rain-slicked elevated highways reflect warm amber streetlights and cool cyan signage. Crisp atmospheric depth, 35mm lens.</textarea>
+
+                  <!-- Quick Refinement Actions -->
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <button type="button" id="copy-refined-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-md">Copy</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                      <span data-design-text-token="label-md">Regenerate</span>
+                    </button>
+                    <button type="button" id="restore-original-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                      <span data-design-text-token="label-md">Restore original</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Original preserved</span>
+                  <!-- COMPONENT: button-secondary -->
+                  <button id="use-refined-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-md bg-surface-container-high text-on-surface border border-secondary/50 hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Use refined prompt</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- 4.4 Results Gallery -->
+            <section aria-labelledby="results-heading" class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 id="results-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Generated results</h2>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 images · Completed</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Click any image for full preview</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+                <!-- Result Card 1 -->
+                <!-- COMPONENT: card-action -->
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+                  <button type="button" class="preview-trigger aspect-video bg-surface-container-high overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-img="../../images/gen_futuristic_city_1.jpg" data-title="Futuristic city — Variation A">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2HxFN2sNImEm_fOSOdKtfGogv7T1K0qWdamh0UobMjvwAK7ZILlqt0Vaolgp9g5p8XlyJCnv4EU_clSGaG225ZO4keycgbf7kxVkB1L_ZH8xsXpQUKLPBo3DSsp2ikKenoyrIaOIMa0CPphSgSHMfnueTY83uu9m7tGPglxTYYDZqM-s5AOvY70R9DeGuLM47gU78IxxPbZgyAEZFMtmud7o2ni0xBxrLSX3QpM3yu56nBHRxByFZuJGcm4JwciY" alt="Futuristic city with flying cars variation A" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+                  </button>
+                  <footer class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+                    <button type="button" class="preview-trigger inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change" data-img="../../images/gen_futuristic_city_1.jpg" data-title="Futuristic city — Variation A">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Preview</span>
+                    </button>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Download image" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                      </button>
+                      <button type="button" aria-label="Favorite image" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                      </button>
+                      <button type="button" aria-label="Regenerate image" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                      </button>
+                      <button type="button" aria-label="More options" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </footer>
+                </article>
+
+                <!-- Result Card 2 -->
+                <!-- COMPONENT: card-action -->
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+                  <button type="button" class="preview-trigger aspect-video bg-surface-container-high overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-img="../../images/gen_futuristic_city_2.jpg" data-title="Futuristic city — Variation B">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbTWoi2eOUWgWF9sx6b5s54-7KpRb4F0teMee37zZXrTGwUR5BPfFjoWnF30WUb_-KgJzueVIVH6tsbnHZW9luXsbHrvw4ig6RkZuKVFwm95Z37jCMNxVYhkE0A9JiaPTDqkMH4JYvCJU4t0OZxC8Y9G0_I64dJbYPvSOO86rNpXgluIh148XVelezi-suO9tMCM7gV9W1KCPdr_xjJwn0bW-5Hjk9pDjg17W22FrgMIuQIu_GvViGMX32IsVeEiY" alt="Futuristic city with flying cars variation B" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+                  </button>
+                  <footer class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+                    <button type="button" class="preview-trigger inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change" data-img="../../images/gen_futuristic_city_2.jpg" data-title="Futuristic city — Variation B">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Preview</span>
+                    </button>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Download image" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                      </button>
+                      <button type="button" aria-label="Favorite image" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                      </button>
+                      <button type="button" aria-label="Regenerate image" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                      </button>
+                      <button type="button" aria-label="More options" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column (4 cols): Image Settings Drawer -->
+          <aside aria-label="Image generation settings" class="xl:col-span-4 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg sticky top-gutter-lg">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Image settings</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">2 credits</span>
+            </div>
+
+            <!-- Model Selector -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Model</span>
+              <select class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="flux-pro">Flux 1.1 Pro (Recommended)</option>
+                <option value="seedream-4.5">Seedream v4.5</option>
+                <option value="gpt-image-2">GPT Image 2</option>
+              </select>
+            </label>
+
+            <!-- Aspect Ratio -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Aspect ratio</span>
+              <div class="grid grid-cols-4 gap-gutter-xs">
+                <button type="button" class="ratio-btn py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">1:1</button>
+                <button type="button" class="ratio-btn py-gutter-sm rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm">16:9</button>
+                <button type="button" class="ratio-btn py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">9:16</button>
+                <button type="button" class="ratio-btn py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">4:3</button>
+              </div>
+            </div>
+
+            <!-- Resolution -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Resolution</span>
+              <select class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface font-mono focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="1344x768">1344 × 768 (HD 16:9)</option>
+                <option value="1920x1080">1920 × 1080 (Full HD)</option>
+              </select>
+            </label>
+
+            <!-- Number of Images -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Number of images</span>
+              <div class="grid grid-cols-4 gap-gutter-xs">
+                <button type="button" class="count-btn py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">1</button>
+                <button type="button" class="count-btn py-gutter-sm rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm">2</button>
+                <button type="button" class="count-btn py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">3</button>
+                <button type="button" class="count-btn py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">4</button>
+              </div>
+            </div>
+
+            <!-- Style -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Style</span>
+              <select class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="cinematic">Cinematic</option>
+                <option value="realistic">Realistic</option>
+                <option value="concept-art">Concept art</option>
+                <option value="anime">Anime</option>
+                <option value="3d">3D render</option>
+              </select>
+            </label>
+
+            <!-- Prominent Generate Image CTA -->
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md min-h-12 rounded-md bg-primary text-on-primary font-label font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_fix_high</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Image</span>
+            </button>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Large Image Preview Modal -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-surface/90 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-container border border-outline-variant rounded-lg max-w-4xl w-full overflow-hidden flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+        <h3 id="modal-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Image Preview</h3>
+        <button type="button" id="modal-close" aria-label="Close preview" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="bg-surface p-gutter-md flex items-center justify-center">
+        <img id="modal-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB2HxFN2sNImEm_fOSOdKtfGogv7T1K0qWdamh0UobMjvwAK7ZILlqt0Vaolgp9g5p8XlyJCnv4EU_clSGaG225ZO4keycgbf7kxVkB1L_ZH8xsXpQUKLPBo3DSsp2ikKenoyrIaOIMa0CPphSgSHMfnueTY83uu9m7tGPglxTYYDZqM-s5AOvY70R9DeGuLM47gU78IxxPbZgyAEZFMtmud7o2ni0xBxrLSX3QpM3yu56nBHRxByFZuJGcm4JwciY" alt="Full preview" class="max-h-96 w-auto rounded-md object-contain">
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Flux 1.1 Pro · 16:9 · 1344×768</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Download</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span>Regenerate</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let expanded = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          expanded = !expanded;
+          sidebar.style.width = expanded ? '220px' : '72px';
+          toggleIcon.textContent = expanded ? 'chevron_left' : 'chevron_right';
+          labels.forEach(function (el) { el.classList.toggle('hidden', !expanded); });
+        });
+      }
+
+      const origInput = document.getElementById('original-prompt-input');
+      const charCount = document.getElementById('prompt-char-count');
+      const clearBtn = document.getElementById('clear-prompt-btn');
+      if (origInput && charCount) {
+        const updateCount = function () {
+          charCount.textContent = origInput.value.length + ' / 1000';
+        };
+        origInput.addEventListener('input', updateCount);
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            origInput.value = '';
+            updateCount();
+            origInput.focus();
+          });
+        }
+      }
+
+      const modal = document.getElementById('preview-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalTitle = document.getElementById('modal-title');
+      const modalClose = document.getElementById('modal-close');
+      document.querySelectorAll('.preview-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (modal && modalImg && modalTitle) {
+            modalImg.src = btn.getAttribute('data-img');
+            modalTitle.textContent = btn.getAttribute('data-title');
+            modal.classList.remove('hidden');
+          }
+        });
+      });
+      if (modalClose && modal) {
+        modalClose.addEventListener('click', function () {
+          modal.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

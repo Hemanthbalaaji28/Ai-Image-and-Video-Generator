@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usage — ArtFlow Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0D12',
+        'on-surface': '#F0F0F8',
+        'on-surface-variant': '#AAABB2',
+        'surface-container-low': '#10131A',
+        'surface-container': '#141720',
+        'surface-container-high': '#1C202B',
+        'surface-container-highest': '#252A38',
+        'primary': '#9275F5',
+        'on-primary': '#0B0D12',
+        'primary-container': '#2B1F5C',
+        'on-primary-container': '#E7DEFF',
+        'secondary': '#55C7D9',
+        'on-secondary': '#001F24',
+        'secondary-container': '#0F3138',
+        'on-secondary-container': '#9AF0FF',
+        'outline': '#3B3F4C',
+        'outline-variant': '#222633',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'error-container': '#4C1414',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+        </div>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ArtFlow</span>
+      </div>
+      <button type="button" id="mobile-nav-open" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface border border-outline-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="app-sidebar" style="width: 72px;" class="hidden lg:flex flex-col justify-between sticky top-0 min-h-[1024px] shrink-0 bg-surface-container-low border-r border-outline-variant py-gutter-md px-gutter-sm z-20 transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+            </div>
+            <span class="sidebar-label hidden font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">ArtFlow</span>
+          </a>
+          <button type="button" id="sidebar-toggle" aria-label="Expand sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../create-image/CreateImage.html" title="Create" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">add_circle</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Create</span>
+          </a>
+          <a href="../explore/Explore.html" title="Explore" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Explore</span>
+          </a>
+          <a href="../my-creations/MyCreations.html" title="My Creations" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">photo_library</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">My Creations</span>
+          </a>
+          <a href="../favorites/Favorites.html" title="Favorites" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">favorite</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Favorites</span>
+          </a>
+          <a href="../usage/Usage.html" aria-current="page" title="Usage" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Usage</span>
+          </a>
+          <a href="../settings/Settings.html" title="Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label hidden font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+        <a href="../settings/Settings.html#account-section" title="Elena Rostova" class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs rounded-md hover:bg-surface-container transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjdxMO7dcM1cEqjNYIvpdi6lr8yRRcRTsljkKoxX0WQsHzbJJzQ312NycxNU6FPu0E4nBfVKxKzFBueAjRzequ-KjewidT8eY9SVXFm9jJZfL4WBIntCtVHNC27UrD7XIsE_N3n2-_C-hXW6hwtvtT39pQ8SNbnGhsv1XqBlDVdiHbFFAo1Rlfeqy586QyZCKLilKnDmTMXt6z7baTbAn2oo3uG32IHC8-Hi1pypWGT9z9jbcHMgbF" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline-variant">
+          <div class="sidebar-label hidden flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Rostova</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Pro Studio</span>
+          </div>
+        </a>
+        <a href="../settings/Settings.html#account-section" title="Account settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">manage_accounts</span>
+          <span class="sidebar-label hidden font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Account settings</span>
+        </a>
+        <a href="../login/Login.html" title="Sign out" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label hidden font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Centered Workspace -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-section">
+
+        <!-- Header -->
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Usage &amp; Quotas</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">API consumption across Groq prompt refinement, image providers, and cloud storage.</p>
+          </div>
+          <a href="../create-image/CreateImage.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span>Open Create Studio</span>
+          </a>
+        </header>
+
+        <!-- 4 Quota Cards -->
+        <section aria-label="Quota summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Refinement usage</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">342 / 1,000</span>
+              <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-1/3 bg-secondary rounded-full"></div>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Image generation</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">176 / 1,000</span>
+              <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-1/6 bg-primary rounded-full"></div>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Storage used</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1.4 / 10 GB</span>
+              <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-1/6 bg-primary rounded-full"></div>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Remaining quota</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">824 credits</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Resets Dec 1, 2026</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent API Activity Table -->
+        <section aria-labelledby="activity-heading" class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+            <h2 id="activity-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent API activity</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Last 5 events</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Timestamp</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Operation</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Provider / Model</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Cost</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">Nov 26, 00:24</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Batch image generation (2)</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">Flux 1.1 Pro</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">2 credits</td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-md text-success">Completed</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">Nov 26, 00:23</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Prompt refinement</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">Groq Llama 3.3</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">412 tokens</td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-md text-success">Completed</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">Nov 25, 19:12</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Image generation (1)</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">Seedream v4.5</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">1 credit</td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-md text-success">Completed</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">Nov 24, 14:08</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Image generation (1)</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant">GPT Image 2</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">0 credits</td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-md text-error">Storage failure</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let expanded = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          expanded = !expanded;
+          sidebar.style.width = expanded ? '220px' : '72px';
+          toggleIcon.textContent = expanded ? 'chevron_left' : 'chevron_right';
+          labels.forEach(function (el) { el.classList.toggle('hidden', !expanded); });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

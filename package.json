@@ -1,0 +1,51 @@
+{
+  "name": "ai-creative-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verify:groq": "tsx scripts/verify-groq.ts",
+    "probe": "node scripts/probe-providers.mjs",
+    "verify:auth": "node scripts/verify-auth.mjs",
+    "verify:providers": "tsx --conditions=react-server scripts/verify-providers.ts",
+    "check:db": "node scripts/check-db.mjs",
+    "check:env": "node scripts/check-env.mjs",
+    "check:agnes": "node scripts/check-agnes.mjs",
+    "probe:video-image": "node scripts/probe-video-image.mjs",
+    "probe:hf": "node scripts/probe-hf.mjs",
+    "probe:hf-spaces": "node scripts/probe-hf-spaces.mjs",
+    "test:hf-video": "node scripts/test-hf-video.mjs",
+    "test:hf-ltx": "node scripts/test-hf-ltx.mjs",
+    "test:hf-replay": "node scripts/test-hf-replay.mjs",
+    "verify:e2e": "node scripts/e2e.mjs",
+    "verify:video": "tsx --conditions=react-server scripts/verify-video.ts",
+    "verify:hf-video": "tsx --conditions=react-server scripts/verify-hf-video.ts",
+    "debug:refine": "tsx --conditions=react-server scripts/debug-refine.ts",
+    "debug:refine-video": "tsx --conditions=react-server scripts/debug-refine-video.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.47.10",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "^15.1.6",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
